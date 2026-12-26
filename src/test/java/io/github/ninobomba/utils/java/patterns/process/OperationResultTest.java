@@ -132,4 +132,11 @@ class OperationResultTest {
         assertEquals(request, result.getOrElse(new Request("fallback")));
     }
 
+    @Test
+    void failure_shouldKeepCodeAndMessage() {
+        OperationResult<Integer> result = OperationResult.failure("NOT_FOUND", "Profile not found");
+
+        assertEquals(new OperationResult.Failure<Integer>("NOT_FOUND", "Profile not found"), result);
+        assertEquals("NOT_FOUND: Profile not found", result.getFailureMessage());
+    }
 }

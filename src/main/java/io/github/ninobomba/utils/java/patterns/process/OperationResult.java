@@ -11,7 +11,13 @@ public sealed interface OperationResult<T>
     record Success<T>(T data) implements OperationResult<T> {
     }
 
-    record Failure<T>(String message) implements OperationResult<T> {
+    record Failure<T>(
+            String code,
+            String message
+    ) implements OperationResult<T> {
+        public Failure(String code) {
+            this(code, null);
+        }
     }
 
     static <T> OperationResult<T> success(T value) {
@@ -22,8 +28,14 @@ public sealed interface OperationResult<T>
         return new Success<T>(null);
     }
 
-    static <T> OperationResult<T> failure(String message) {
+    static <T> OperationResult<T> failure(
+            String message
+    ) {
         return new Failure<>(message);
+    }
+
+    static <T> OperationResult<T> failure(String code, String reason) {
+        return new Failure<>(code, reason);
     }
 
     default boolean isFailure() {
@@ -43,7 +55,9 @@ public sealed interface OperationResult<T>
     }
 
     default String getFailureMessage() {
-        if (this instanceof Failure<T>(String message)) return message;
+        if (this instanceof Failure<T>(String code, String message)) {
+            return message == null ? code : code + ": " + message;
+        }
         return null;
     }
 
@@ -60,7 +74,7 @@ public sealed interface OperationResult<T>
     default T getOrThrow() {
         return switch (this) {
             case Success<T> s -> s.data();
-            case Failure<T> f -> throw OperationFailedException.of(extractErrorMessages(f.message()));
+            case Failure<T> f -> throw OperationFailedException.of(extractErrorMessages(f.message() == null ? f.code() : f.message()));
         };
     }
 
