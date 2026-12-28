@@ -8,7 +8,7 @@ components for common tasks. It is built on Java 21 and leverages modern languag
 - **Name**: Tools for Monkeys (T4M) - Java Utilities
 - **Group ID**: io.github.ninobomba
 - **Artifact ID**: t4m-java-utils
-- **Version**: 1.0.0.40
+- **Version**: 1.0.0.1
 - **License**: Apache License 2.0
 - **Java Version**: 25
 - **Maven Central**: [io.github.ninobomba/t4m-java-utils](https://central.sonatype.com/artifact/io.github.ninobomba/t4m-java-utils)
@@ -114,9 +114,13 @@ Add the dependency to your Maven project:
 <dependency>
     <groupId>io.github.ninobomba</groupId>
     <artifactId>t4m-java-utils</artifactId>
-    <version>1.0.0.40</version>
+    <version>1.0.0.1</version>
 </dependency>
 ```
+
+The libraries this one uses are optional: add the ones you need (for example Jackson or Spring Data JPA) to your own
+project, in your own versions. A Spring Boot application already has most of them.
+
 
 ## Requirements
 
